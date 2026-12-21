@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>example 2</title>
+    </head>
+    <body>
+        <div class="js-container"></div>
+        <script src="https://unpkg.com/supersimpledev/react.js"></script>
+        <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+        <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+        <script type="text/babel">
+            function Display(){                        //execise2
+                return(
+                    <div>
+                        <p>cotton buds</p>
+                        <p>price : $10</p>
+                        <button>Add to cart</button>    
+                    </div>
+
+                )
+            }
+
+                                
+
+            const product = {                             
+                name: 'Socks',
+                price: 10
+            };
+
+            product.price = 12; 
+            console.log(product);
+
+
+            const cost = 1*10+ 2*8;                     //execise3
+            const price = <p>Product cost: {cost}</p>;
+
+            
+
+            const div =(
+                <div>
+                    <Display />
+                    <Display />
+                    <Display />  
+                    {price}  
+                </div>
+                  
+                  
+                
+         
+            )
+            const container = document.querySelector('.js-container');
+            ReactDOM.createRoot(container).render(div);
+            
+        </script>
+    </body>
+</html>
