@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>example_1</title>
+</head>
+
+<body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+        
+
+        function ProductDetails({imgSrc, name, price, discount}){
+            return(
+                <>
+                    <>
+                        <img src={imgSrc} width="100" />
+                    </>
+                    <div>
+                        <p>{name}</p>
+                        {discount ? (
+                        <>
+                            <p><del>Price: ${price}</del></p>
+                            <p>Discount price: ${discount}</p>
+                        </>
+                        ) : (
+                        <p>Price: ${price}</p>
+                        )}
+                        <button>Add to Cart</button>
+                        <br/>
+                        <br/>
+                    </div>
+                </>
+
+            /*
+                <>
+                    <p>{name}</p>
+                    {discount? (<del><p>Price: ${price}</p></del>):(<p>Price: ${price}</p>)}
+                    {discount && (<p>Discount price: ${discount}</p>)}
+                    <button>Add to Cart</button>
+                </>
+
+            */
+                //above has the short form for the below code
+
+                /*
+                <>
+                
+                    <p>{name}</p>
+                    
+                    {!discount && (<p>Price: ${price}</p>)}
+                    {discount && (<del><p>Price: ${price}</p></del>)}
+                    
+                    {discount && (<p>Discount price: ${discount}</p>)}
+                    <button>Add to Cart</button>
+                </>
+                */
+            )
+        }
+
+        function App(){
+            return(
+                <>
+                    <ProductDetails  name="Cotton socks" price="10.90" discount="5.45" imgSrc="cotton-socks.png"/>
+                    <ProductDetails  name="Tennis balls" price="6.00" imgSrc="tennis-balls.png"/>
+                    <ProductDetails  name="Plain T-shirt" price="7.99" imgSrc="plain-t-shirt.png"/>
+                </>
+            )
+        }
+
+
+        
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(<App />);
+    </script>
+
+
+</body>
+</html>
