@@ -15,12 +15,22 @@
     <script type="text/babel">
       function ChatInput({ chatMessages, setChatMessages}) {
         const [inputText, setInputText] = React.useState('');
+        const [isLoading, setIsLoading] = React.useState(false);
 
         function saveInputText(event){
           setInputText(event.target.value);
         }
 
         async function sendMessage() {
+         
+          if(isLoading || inputText == ''){  //if its loading wait for the response and 
+            return;                           //and dont allow for new message
+          }
+          
+          setIsLoading(true);
+
+          setInputText('');
+
           const newChatMessages = [
             ...chatMessages,
             {
@@ -30,7 +40,14 @@
             }
           ];
 
-          setChatMessages(newChatMessages);
+          setChatMessages([       //show loading after message send and when robot message await
+            ...newChatMessages,
+            {
+              message: 'Loading...',
+              sender: 'robot',
+              id: crypto.randomUUID()
+            }
+          ])
 
           const response = await Chatbot.getResponseAsync(inputText);
 
@@ -43,7 +60,7 @@
             }
           ])
 
-          setInputText('');
+          setIsLoading(false);
         }
 
         function handleKeyDown(event){           // when click Enter after writting on the textbox it will auto appear on down 
