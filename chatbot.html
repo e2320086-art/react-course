@@ -20,7 +20,7 @@
           setInputText(event.target.value);
         }
 
-        function sendMessage() {
+        async function sendMessage() {
           const newChatMessages = [
             ...chatMessages,
             {
@@ -32,7 +32,8 @@
 
           setChatMessages(newChatMessages);
 
-          const response = Chatbot.getResponse(inputText);
+          const response = await Chatbot.getResponseAsync(inputText);
+
           setChatMessages([
             ...newChatMessages,
             {
@@ -45,12 +46,22 @@
           setInputText('');
         }
 
+        function handleKeyDown(event){           // when click Enter after writting on the textbox it will auto appear on down 
+          if(event.key == 'Enter'){
+            sendMessage();
+          }else if(event.key == 'Escape'){
+            setInputText('');
+          }
+        }
+        
+
         return(
           <>
             <input 
               placeholder="Send a message to Chatbot" 
               size="30" 
-              onChange={saveInputText} 
+              onChange={saveInputText}
+              onKeyDown={handleKeyDown} 
               value={inputText}
             />
             <button onClick={sendMessage}>Send</button>  
