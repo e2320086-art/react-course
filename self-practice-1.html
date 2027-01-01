@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Practice</title>
+        <style>
+            body{
+                font-family: Arial;
+            }
+
+            .navigation-bar{
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-direction: row;
+                max-width: 1536px;
+                padding: 12px 25px;
+                
+                
+            }
+
+            .navigation-bar a{
+                text-decoration: none;
+                padding: 12px 15px ;
+                color: rgb(95, 83, 83);
+                font-size: 16px;
+            }
+            .name{
+                margin-right: auto;
+                font-weight: bold;
+                
+            }
+
+            .navigation-bar a:hover{
+                color: black;
+                
+            }
+
+            .intro{
+                font-size: 40px;
+                font-weight: 800;
+                max-width: 400px;
+                margin-left: 60px;
+                color: rgb(91, 84, 84);
+            }
+
+  /* 1. New parent container to place About & Writing side by side */
+  .sections-container {
+    display: flex;
+    gap: 40px;
+    margin-left: 60px; /* Aligns with your .intro text */
+    max-width: 600px;
+  }
+
+  .section-below {
+    flex: 1; /* Makes About and Writing equal width */
+  }
+
+  /* 2. Pushes the text and arrow to opposite ends with a clean bottom border */
+  .mini-sec {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid black;
+    padding-bottom: 8px;
+  }
+        </style>
+    </head>
+    <body>
+        <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+        function Header(){
+            return(
+                <div className="navigation-bar">
+                    
+                    <a href="name.html" className="name">Gabriel Valdivia</a>
+                    <a href="home.html">Home</a>
+                    <a href="work.html">Work</a>
+                    <a href="writing.html">Writing</a>
+                    <a href="abt.html">About</a>
+                </div>
+            )
+        }
+
+        function Introduction(){
+            return(
+                <div className="intro">
+                    <p>I design software, write about design, & play music</p>
+                </div>
+            )
+        }
+
+        function Section({name}){
+            return(
+            <div className="section-below">
+                <div  className='mini-sec'>
+                    <p>{name}</p>
+                    <p>&rarr;</p>
+                </div>
+
+                <div>
+                    <p>_____________________________</p>
+                </div>
+            </div>
+            )
+        }
+
+
+        function App(){
+            return(
+                
+            <div>
+                <Header />
+                <Introduction />
+                <div className="sections-container">
+                    <Section name="About" />
+                    <Section name="Writting"/>
+                </div>
+            </div>
+            )
+        }
+
+        
+        
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(<App />);
+    </script>
+    </body>
+</html>
